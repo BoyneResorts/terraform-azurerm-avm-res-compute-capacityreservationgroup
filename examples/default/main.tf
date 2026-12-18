@@ -22,6 +22,9 @@ module "naming" {
 resource "azurerm_resource_group" "this" {
   location = module.regions.regions[random_integer.region_index.result].name
   name     = module.naming.resource_group.name_unique
+  tags = {
+    yor_trace = "97939210-b755-4959-adc4-3c2f74b5c903"
+  }
 }
 
 # Create the Capacity Reservation Group with Capacity Reservations
